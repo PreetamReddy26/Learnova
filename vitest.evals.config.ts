@@ -10,9 +10,10 @@ export default defineConfig({
   resolve: { alias: { "@": path.resolve(__dirname) } },
   test: {
     include: ["evals/**/*.eval.ts"],
+    setupFiles: ["evals/setup.ts"],
     environment: "node",
-    testTimeout: 90_000,
-    hookTimeout: 90_000,
+    testTimeout: 240_000,
+    hookTimeout: 240_000,
     // Sequential: keeps us inside the provider's per-minute rate limit.
     fileParallelism: false,
     sequence: { concurrent: false },
