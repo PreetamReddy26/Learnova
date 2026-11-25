@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_usage: {
+        Row: {
+          created_at: string
+          id: number
+          kind: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: never
+          kind: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          kind?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       assignments: {
         Row: {
           class_id: string
@@ -104,6 +125,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      code_attempts: {
+        Row: {
+          created_at: string
+          id: number
+          kind: string
+          succeeded: boolean
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: never
+          kind: string
+          succeeded: boolean
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: never
+          kind?: string
+          succeeded?: boolean
+          user_id?: string
+        }
+        Relationships: []
       }
       conversations: {
         Row: {
@@ -327,6 +372,7 @@ export type Database = {
           grade: number | null
           id: string
           invite_code: string
+          invite_code_expires_at: string
           is_admin: boolean
           learning_style: Database["public"]["Enums"]["learning_style"] | null
           phone: string | null
@@ -349,6 +395,7 @@ export type Database = {
           grade?: number | null
           id: string
           invite_code: string
+          invite_code_expires_at?: string
           is_admin?: boolean
           learning_style?: Database["public"]["Enums"]["learning_style"] | null
           phone?: string | null
@@ -371,6 +418,7 @@ export type Database = {
           grade?: number | null
           id?: string
           invite_code?: string
+          invite_code_expires_at?: string
           is_admin?: boolean
           learning_style?: Database["public"]["Enums"]["learning_style"] | null
           phone?: string | null
@@ -396,6 +444,7 @@ export type Database = {
         Row: {
           answers: Json
           completed_at: string
+          graded: boolean
           id: string
           quiz_id: string
           score: number
@@ -405,6 +454,7 @@ export type Database = {
         Insert: {
           answers: Json
           completed_at?: string
+          graded?: boolean
           id?: string
           quiz_id: string
           score: number
@@ -414,6 +464,7 @@ export type Database = {
         Update: {
           answers?: Json
           completed_at?: string
+          graded?: boolean
           id?: string
           quiz_id?: string
           score?: number
@@ -531,6 +582,7 @@ export type Database = {
           student_id: string
           subject_id: string | null
           title: string
+          xp_awarded: boolean
         }
         Insert: {
           completed?: boolean
@@ -542,6 +594,7 @@ export type Database = {
           student_id: string
           subject_id?: string | null
           title: string
+          xp_awarded?: boolean
         }
         Update: {
           completed?: boolean
@@ -553,6 +606,7 @@ export type Database = {
           student_id?: string
           subject_id?: string | null
           title?: string
+          xp_awarded?: boolean
         }
         Relationships: [
           {
@@ -675,6 +729,58 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      begin_written_attempt: {
+        Args: { p_answers: Json; p_quiz_id: string }
+        Returns: {
+          out_attempt_id: string
+          out_model_answer: string
+          out_prompt: string
+          out_question_id: string
+          out_student_answer: string
+        }[]
+      }
+      complete_plan_item: {
+        Args: { p_completed: boolean; p_id: string }
+        Returns: undefined
+      }
+      consume_ai_quota: {
+        Args: { p_kind: string }
+        Returns: boolean
+      }
+      finalize_written_attempt: {
+        Args: { p_attempt_id: string; p_grades: Json }
+        Returns: {
+          result_score: number
+          result_total: number
+        }[]
+      }
+      generate_invite_code: { Args: never; Returns: string }
+      get_quiz_review: {
+        Args: { p_quiz_id: string }
+        Returns: {
+          out_choices: Json
+          out_correct_index: number
+          out_explanation: string
+          out_model_answer: string
+          out_position: number
+          out_prompt: string
+          out_question_id: string
+        }[]
+      }
+      regenerate_invite_code: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      submit_mcq_attempt: {
+        Args: { p_answers: Json; p_quiz_id: string }
+        Returns: {
+          result_attempt_id: string
+          result_score: number
+          result_total: number
+        }[]
+      }
+      too_many_code_attempts: { Args: { p_kind: string }; Returns: boolean }
+      is_admin_user: { Args: never; Returns: boolean }
       join_class_by_code: {
         Args: { code: string }
         Returns: {
