@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint, types, unit tests, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+      - name: Formatting
+        run: npm run format:check
+      - name: Unit tests
+        run: npm test
+      - name: Build
+        run: npm run build
+        env:
+          # The build only needs these to exist; no request is made to Supabase.
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: placeholder-key
+
+  e2e:
+    name: End-to-end tests (${{ github.event_name == 'pull_request' && 'smoke' || 'full' }})
+    needs: quality
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # All runs share ONE test database, so they must not overlap.
+    concurrency:
+      group: e2e-test-database
+      cancel-in-progress: false
+    env:
+      E2E_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
+      E2E_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.E2E_SUPABASE_PUBLISHABLE_KEY }}
+    steps:
+      # Secrets are not shared with pull requests from forks, so say so loudly
+      # instead of failing confusingly (or, worse, silently passing).
+      - name: Check test database secrets
+        id: secrets
+        run: |
+          if [ -z "$E2E_SUPABASE_URL" ] || [ -z "$E2E_SUPABASE_PUBLISHABLE_KEY" ]; then
+            echo "::warning title=E2E skipped::E2E_SUPABASE_URL / E2E_SUPABASE_PUBLISHABLE_KEY are not available to this run (fork PR or secrets not set). End-to-end tests did NOT run."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.available == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.available == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        if: steps.secrets.outputs.available == 'true'
+        run: npm ci
+      - name: Install Chromium
+        if: steps.secrets.outputs.available == 'true'
+        run: npx playwright install --with-deps chromium
+      - name: Seed test accounts
+        if: steps.secrets.outputs.available == 'true'
+        run: npm run seed:test
+      - name: Run smoke tests (pull request)
+        if: steps.secrets.outputs.available == 'true' && github.event_name == 'pull_request'
+        run: npx playwright test --grep @smoke --project=chromium --project=mobile
+      - name: Run full suite (main / manual)
+        if: steps.secrets.outputs.available == 'true' && github.event_name != 'pull_request'
+        run: npx playwright test --project=chromium --project=mobile
+      - name: Upload Playwright report and traces
+        if: always() && steps.secrets.outputs.available == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14

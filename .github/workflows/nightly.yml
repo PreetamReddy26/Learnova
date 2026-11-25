@@ -1,0 +1,70 @@
+name: Nightly
+
+# Slower, broader checks that would make every pull request wait too long:
+# three browser engines, plus evals against the real Gemini model.
+on:
+  schedule:
+    - cron: "30 20 * * *" # 02:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cross-browser:
+    name: Full suite on Chromium, Firefox and WebKit
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    concurrency:
+      group: e2e-test-database
+      cancel-in-progress: false
+    env:
+      E2E_SUPABASE_URL: ${{ secrets.E2E_SUPABASE_URL }}
+      E2E_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.E2E_SUPABASE_PUBLISHABLE_KEY }}
+      E2E_ALL_BROWSERS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - run: npm run seed:test
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nightly-playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+
+  ai-evals:
+    name: AI output evals (real Gemini)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+    steps:
+      - name: Check API key
+        id: key
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning title=Evals skipped::GEMINI_API_KEY secret is not set, so AI evals did NOT run."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v4
+        if: steps.key.outputs.available == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.key.outputs.available == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        if: steps.key.outputs.available == 'true'
+      - run: npm run evals
+        if: steps.key.outputs.available == 'true'
