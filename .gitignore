@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# e2e build output and test artefacts
+.next-e2e/
+/playwright-report/
+/test-results/
+/blob-report/
+/playwright/.auth/
+/tests/.auth/
+.env.test*
+!.env.example
+!.env.test.example

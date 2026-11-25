@@ -1,0 +1,11 @@
+.next
+.next-e2e
+node_modules
+package-lock.json
+lib/supabase/types.ts
+playwright-report
+test-results
+supabase/migrations
+public
+AGENTS.md
+CLAUDE.md

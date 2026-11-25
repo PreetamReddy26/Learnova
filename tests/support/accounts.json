@@ -1,0 +1,22 @@
+{
+  "password": "Learnova!Test1",
+  "student": {
+    "email": "e2e.student@mailinator.com",
+    "name": "Esha Student",
+    "phone": "9000000001"
+  },
+  "student2": {
+    "email": "e2e.student2@mailinator.com",
+    "name": "Rahul Rival",
+    "phone": "9000000002"
+  },
+  "parent": { "email": "e2e.parent@mailinator.com", "name": "Priya Parent", "phone": "9000000003" },
+  "teacher": {
+    "email": "e2e.teacher@mailinator.com",
+    "name": "Tara Teacher",
+    "phone": "9000000004"
+  },
+  "curriculumCode": "cbse",
+  "grade": 8,
+  "className": "E2E Class 8A"
+}

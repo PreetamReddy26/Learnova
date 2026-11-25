@@ -1,0 +1,35 @@
+{
+  "comment": "Template questions the fake Gemini cycles through. correctIndex is deliberately uneven so tests can't pass by always clicking the first option.",
+  "questions": [
+    {
+      "prompt": "Mock MCQ: which gas do plants absorb for photosynthesis?",
+      "choices": ["Oxygen", "Carbon dioxide", "Nitrogen", "Helium"],
+      "correctIndex": 1,
+      "explanation": "Plants take in carbon dioxide."
+    },
+    {
+      "prompt": "Mock MCQ: what is 7 x 6?",
+      "choices": ["42", "36", "48", "13"],
+      "correctIndex": 0,
+      "explanation": "7 multiplied by 6 is 42."
+    },
+    {
+      "prompt": "Mock MCQ: which organ pumps blood?",
+      "choices": ["Liver", "Lungs", "Kidney", "Heart"],
+      "correctIndex": 3,
+      "explanation": "The heart pumps blood around the body."
+    },
+    {
+      "prompt": "Mock MCQ: the capital of India is?",
+      "choices": ["Mumbai", "Delhi", "Chennai", "Kolkata"],
+      "correctIndex": 1,
+      "explanation": "New Delhi is the capital."
+    },
+    {
+      "prompt": "Mock MCQ: water boils at what temperature at sea level?",
+      "choices": ["50 C", "75 C", "100 C", "150 C"],
+      "correctIndex": 2,
+      "explanation": "Water boils at 100 degrees Celsius."
+    }
+  ]
+}
