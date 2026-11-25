@@ -1,28 +1,28 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono, Atkinson_Hyperlegible } from "next/font/google";
-import "./globals.css";
+import type { Metadata } from "next"
+import { Geist, Geist_Mono, Atkinson_Hyperlegible } from "next/font/google"
+import "./globals.css"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
-});
+})
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
-});
+})
 
 const atkinsonHyperlegible = Atkinson_Hyperlegible({
   variable: "--font-dyslexic",
   weight: ["400", "700"],
   subsets: ["latin"],
-});
+})
 
 export const metadata: Metadata = {
   title: "Learnova — AI that supports your teachers",
   description:
     "A personalized learning companion for CBSE, ICSE, ISC, Cambridge, and Telangana State Board students.",
-};
+}
 
 // Applies the saved reading-mode preference before first paint, so switching
 // to the dyslexia-friendly typeface never causes a flash of the wrong font.
@@ -34,12 +34,12 @@ const READING_MODE_INIT_SCRIPT = `
     }
   } catch (e) {}
 })();
-`;
+`
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode;
+  children: React.ReactNode
 }>) {
   return (
     <html
@@ -52,5 +52,5 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
-  );
+  )
 }

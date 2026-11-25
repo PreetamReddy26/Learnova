@@ -36,9 +36,7 @@ export function AiSupportsTeachers() {
             <div className="flex size-11 items-center justify-center rounded-full bg-accent text-accent-foreground">
               <Icon className="size-5" />
             </div>
-            <h3 className="font-heading text-base font-medium text-foreground">
-              {title}
-            </h3>
+            <h3 className="font-heading text-base font-medium text-foreground">{title}</h3>
             <p className="text-sm text-muted-foreground">{description}</p>
           </div>
         ))}

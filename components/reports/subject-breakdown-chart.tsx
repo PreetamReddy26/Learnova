@@ -1,14 +1,6 @@
 "use client"
 
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts"
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts"
 
 interface SubjectBreakdownChartProps {
   data: { subject: string; scorePercent: number }[]
@@ -18,11 +10,7 @@ export function SubjectBreakdownChart({ data }: SubjectBreakdownChartProps) {
   return (
     <ResponsiveContainer width="100%" height={240}>
       <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-        <CartesianGrid
-          vertical={false}
-          stroke="var(--color-border)"
-          strokeDasharray="0"
-        />
+        <CartesianGrid vertical={false} stroke="var(--color-border)" strokeDasharray="0" />
         <XAxis
           dataKey="subject"
           tickLine={false}
@@ -46,12 +34,7 @@ export function SubjectBreakdownChart({ data }: SubjectBreakdownChartProps) {
           labelStyle={{ color: "var(--color-foreground)" }}
           formatter={(value) => [`${value}%`, "Average score"]}
         />
-        <Bar
-          dataKey="scorePercent"
-          fill="var(--color-brand)"
-          radius={[4, 4, 0, 0]}
-          barSize={24}
-        />
+        <Bar dataKey="scorePercent" fill="var(--color-brand)" radius={[4, 4, 0, 0]} barSize={24} />
       </BarChart>
     </ResponsiveContainer>
   )

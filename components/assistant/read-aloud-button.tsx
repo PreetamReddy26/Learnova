@@ -33,11 +33,7 @@ export function ReadAloudButton({ text }: { text: string }) {
       aria-label={isSpeaking ? "Stop reading aloud" : "Read answer aloud"}
       className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground"
     >
-      {isSpeaking ? (
-        <VolumeX className="size-3.5" />
-      ) : (
-        <Volume2 className="size-3.5" />
-      )}
+      {isSpeaking ? <VolumeX className="size-3.5" /> : <Volume2 className="size-3.5" />}
       {isSpeaking ? "Stop" : "Read aloud"}
     </button>
   )

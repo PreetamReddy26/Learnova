@@ -5,11 +5,7 @@ import { createClient } from "@/lib/supabase/server"
 import { LogoutButton } from "@/components/auth/logout-button"
 import { ROLE_HOME } from "@/lib/roles"
 
-export default async function AdminLayout({
-  children,
-}: {
-  children: ReactNode
-}) {
+export default async function AdminLayout({ children }: { children: ReactNode }) {
   const supabase = await createClient()
   const {
     data: { user },

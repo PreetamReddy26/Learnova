@@ -22,7 +22,12 @@ export const CAREER_PATHS: CareerPath[] = [
       "Designing, building, and maintaining the software that runs apps, websites, and systems.",
     dailyWork:
       "Writing and reviewing code, debugging issues, collaborating with designers and product teams, and testing new features.",
-    requiredSkills: ["Programming fundamentals", "Problem-solving", "Logical reasoning", "Collaboration"],
+    requiredSkills: [
+      "Programming fundamentals",
+      "Problem-solving",
+      "Logical reasoning",
+      "Collaboration",
+    ],
     growthOutlook:
       "One of the most consistently in-demand fields globally, driven by ongoing digitization across every industry, not just tech companies.",
     typicalPathway:
@@ -63,7 +68,12 @@ export const CAREER_PATHS: CareerPath[] = [
       "Designing and building the physical systems, structures, and machines that power infrastructure and industry.",
     dailyWork:
       "Creating technical designs, running simulations or site inspections, and coordinating with manufacturing or construction teams.",
-    requiredSkills: ["Physics and math fundamentals", "Spatial reasoning", "Attention to detail", "Project coordination"],
+    requiredSkills: [
+      "Physics and math fundamentals",
+      "Spatial reasoning",
+      "Attention to detail",
+      "Project coordination",
+    ],
     growthOutlook:
       "Stable demand tied to infrastructure investment, manufacturing, and the energy transition, with strong regional variation.",
     typicalPathway: "A bachelor's degree in the relevant engineering discipline.",
@@ -72,22 +82,35 @@ export const CAREER_PATHS: CareerPath[] = [
     id: "architecture",
     title: "Architecture",
     stream: "Science",
-    summary: "Designing buildings and spaces that are functional, safe, and aesthetically considered.",
+    summary:
+      "Designing buildings and spaces that are functional, safe, and aesthetically considered.",
     dailyWork:
       "Sketching and modeling designs, meeting with clients, and working with engineers to make sure plans are structurally sound.",
-    requiredSkills: ["Design sense", "Spatial reasoning", "Technical drawing", "Client communication"],
+    requiredSkills: [
+      "Design sense",
+      "Spatial reasoning",
+      "Technical drawing",
+      "Client communication",
+    ],
     growthOutlook:
       "Tied to construction and urban development cycles; sustainable and adaptive-reuse design is a growing specialization.",
-    typicalPathway: "A professional degree in architecture, typically followed by a licensing period.",
+    typicalPathway:
+      "A professional degree in architecture, typically followed by a licensing period.",
   },
   {
     id: "chartered-accountancy",
     title: "Chartered Accountancy & Finance",
     stream: "Commerce",
-    summary: "Managing financial records, audits, tax compliance, and financial strategy for organizations.",
+    summary:
+      "Managing financial records, audits, tax compliance, and financial strategy for organizations.",
     dailyWork:
       "Preparing and reviewing financial statements, advising on tax and compliance, and analyzing financial performance.",
-    requiredSkills: ["Numerical aptitude", "Attention to detail", "Ethics and integrity", "Analytical thinking"],
+    requiredSkills: [
+      "Numerical aptitude",
+      "Attention to detail",
+      "Ethics and integrity",
+      "Analytical thinking",
+    ],
     growthOutlook:
       "Consistent demand as businesses of every size need financial compliance and strategic financial guidance.",
     typicalPathway:
@@ -97,7 +120,8 @@ export const CAREER_PATHS: CareerPath[] = [
     id: "business-management",
     title: "Business & Management",
     stream: "Commerce",
-    summary: "Running or growing a business function — operations, marketing, strategy, or general management.",
+    summary:
+      "Running or growing a business function — operations, marketing, strategy, or general management.",
     dailyWork:
       "Setting goals and budgets, coordinating teams, analyzing performance metrics, and making operational decisions.",
     requiredSkills: ["Leadership", "Communication", "Analytical thinking", "Adaptability"],
@@ -110,25 +134,29 @@ export const CAREER_PATHS: CareerPath[] = [
     id: "economics",
     title: "Economics & Public Policy",
     stream: "Commerce",
-    summary: "Studying how markets, resources, and policy decisions affect people and organizations.",
+    summary:
+      "Studying how markets, resources, and policy decisions affect people and organizations.",
     dailyWork:
       "Analyzing economic data, building models, and writing research or policy recommendations.",
     requiredSkills: ["Quantitative reasoning", "Research writing", "Critical thinking"],
     growthOutlook:
       "Steady demand in research, government, consulting, and finance; data literacy is increasingly valued in this field.",
-    typicalPathway: "A bachelor's degree in economics, often followed by specialized graduate study for research or policy roles.",
+    typicalPathway:
+      "A bachelor's degree in economics, often followed by specialized graduate study for research or policy roles.",
   },
   {
     id: "law",
     title: "Law",
     stream: "Arts",
-    summary: "Advising clients and representing them in legal matters — litigation, corporate law, or public interest work.",
+    summary:
+      "Advising clients and representing them in legal matters — litigation, corporate law, or public interest work.",
     dailyWork:
       "Researching case law, drafting legal documents, advising clients, and — for litigators — arguing in court.",
     requiredSkills: ["Reading comprehension", "Argumentation", "Research", "Written communication"],
     growthOutlook:
       "Consistent demand, with strong growth in specialized areas like technology law, intellectual property, and corporate compliance.",
-    typicalPathway: "A professional law degree, followed by qualifying examinations specific to the jurisdiction.",
+    typicalPathway:
+      "A professional law degree, followed by qualifying examinations specific to the jurisdiction.",
   },
   {
     id: "design",
@@ -140,25 +168,29 @@ export const CAREER_PATHS: CareerPath[] = [
     requiredSkills: ["Visual sense", "Empathy for users", "Communication", "Iteration mindset"],
     growthOutlook:
       "Strong demand for digital product design (UX/UI) in particular, as more services move online.",
-    typicalPathway: "A design degree or diploma, though strong portfolios can matter as much as formal credentials in this field.",
+    typicalPathway:
+      "A design degree or diploma, though strong portfolios can matter as much as formal credentials in this field.",
   },
   {
     id: "media-journalism",
     title: "Media & Journalism",
     stream: "Arts",
-    summary: "Researching, writing, and producing news or content across print, broadcast, and digital platforms.",
+    summary:
+      "Researching, writing, and producing news or content across print, broadcast, and digital platforms.",
     dailyWork:
       "Reporting and fact-checking stories, interviewing sources, and writing or producing content on deadline.",
     requiredSkills: ["Writing", "Curiosity", "Fact-checking rigor", "Adaptability to new formats"],
     growthOutlook:
       "Traditional roles are shifting, but demand is growing for digital-first content, video, and data journalism skills.",
-    typicalPathway: "A degree in journalism, mass communication, or a related field, though a strong portfolio matters greatly.",
+    typicalPathway:
+      "A degree in journalism, mass communication, or a related field, though a strong portfolio matters greatly.",
   },
   {
     id: "psychology",
     title: "Psychology & Counseling",
     stream: "Arts",
-    summary: "Helping individuals understand and manage mental health, behavior, and relationships.",
+    summary:
+      "Helping individuals understand and manage mental health, behavior, and relationships.",
     dailyWork:
       "Conducting assessments, running therapy sessions, and — in research roles — designing and analyzing studies.",
     requiredSkills: ["Empathy", "Active listening", "Patience", "Scientific reasoning"],
@@ -171,7 +203,8 @@ export const CAREER_PATHS: CareerPath[] = [
     id: "entrepreneurship",
     title: "Entrepreneurship",
     stream: "Any Stream",
-    summary: "Building and running your own venture, from an early-stage idea to a scaled business.",
+    summary:
+      "Building and running your own venture, from an early-stage idea to a scaled business.",
     dailyWork:
       "Varies enormously — could include product development, sales, fundraising, hiring, or operations, often several in the same day.",
     requiredSkills: ["Resilience", "Resourcefulness", "Sales ability", "Comfort with uncertainty"],

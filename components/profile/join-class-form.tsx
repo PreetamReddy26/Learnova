@@ -19,13 +19,9 @@ export function JoinClassForm() {
       <Button type="submit" disabled={pending}>
         {pending ? "Joining…" : "Join class"}
       </Button>
-      {state?.message && (
-        <p className="text-sm text-destructive sm:self-center">{state.message}</p>
-      )}
+      {state?.message && <p className="text-sm text-destructive sm:self-center">{state.message}</p>}
       {state?.className && (
-        <p className="text-sm text-success sm:self-center">
-          Joined {state.className}
-        </p>
+        <p className="text-sm text-success sm:self-center">Joined {state.className}</p>
       )}
     </form>
   )

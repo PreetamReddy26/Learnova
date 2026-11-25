@@ -43,8 +43,7 @@ export function ReadingModeToggle() {
           Dyslexia-friendly reading mode
         </Label>
         <p className="text-sm text-muted-foreground">
-          Switches to a more legible typeface with extra letter and line
-          spacing, sitewide.
+          Switches to a more legible typeface with extra letter and line spacing, sitewide.
         </p>
       </div>
     </div>

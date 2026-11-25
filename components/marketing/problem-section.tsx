@@ -31,9 +31,7 @@ export function ProblemSection() {
         {PROBLEMS.map(({ title, description }) => (
           <Card key={title}>
             <CardContent className="flex flex-col gap-2">
-              <h3 className="font-heading text-base font-medium text-foreground">
-                {title}
-              </h3>
+              <h3 className="font-heading text-base font-medium text-foreground">{title}</h3>
               <p className="text-sm text-muted-foreground">{description}</p>
             </CardContent>
           </Card>

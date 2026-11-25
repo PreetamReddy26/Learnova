@@ -51,10 +51,7 @@ const FEATURES = [
 export function Features() {
   return (
     <section id="features" className="flex flex-col items-center gap-12 px-6 py-20 sm:px-10">
-      <SectionHeading
-        eyebrow="Platform"
-        title="Everything a student needs between classes"
-      />
+      <SectionHeading eyebrow="Platform" title="Everything a student needs between classes" />
       <div className="grid w-full max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {FEATURES.map(({ icon: Icon, title, description }) => (
           <Card key={title}>
@@ -62,9 +59,7 @@ export function Features() {
               <div className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
                 <Icon className="size-5" />
               </div>
-              <h3 className="font-heading text-base font-medium text-foreground">
-                {title}
-              </h3>
+              <h3 className="font-heading text-base font-medium text-foreground">{title}</h3>
               <p className="text-sm text-muted-foreground">{description}</p>
             </CardContent>
           </Card>

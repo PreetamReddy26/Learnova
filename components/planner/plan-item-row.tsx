@@ -12,12 +12,7 @@ interface PlanItemRowProps {
   durationMinutes: number | null
 }
 
-export function PlanItemRow({
-  id,
-  title,
-  completed,
-  durationMinutes,
-}: PlanItemRowProps) {
+export function PlanItemRow({ id, title, completed, durationMinutes }: PlanItemRowProps) {
   const [isPending, startTransition] = useTransition()
 
   return (
@@ -28,9 +23,7 @@ export function PlanItemRow({
         onClick={() => startTransition(() => togglePlanItem(id, !completed))}
         className={cn(
           "flex size-5 shrink-0 items-center justify-center rounded-full border",
-          completed
-            ? "border-brand bg-brand text-primary-foreground"
-            : "border-input"
+          completed ? "border-brand bg-brand text-primary-foreground" : "border-input"
         )}
       >
         {completed && <Check className="size-3.5" />}
@@ -44,9 +37,7 @@ export function PlanItemRow({
         {title}
       </span>
       {durationMinutes && (
-        <span className="text-xs text-muted-foreground">
-          {durationMinutes} min
-        </span>
+        <span className="text-xs text-muted-foreground">{durationMinutes} min</span>
       )}
     </div>
   )

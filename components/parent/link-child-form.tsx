@@ -19,9 +19,7 @@ export function LinkChildForm() {
       <Button type="submit" disabled={pending}>
         {pending ? "Linking…" : "Link child"}
       </Button>
-      {state?.message && (
-        <p className="text-sm text-destructive sm:self-center">{state.message}</p>
-      )}
+      {state?.message && <p className="text-sm text-destructive sm:self-center">{state.message}</p>}
     </form>
   )
 }

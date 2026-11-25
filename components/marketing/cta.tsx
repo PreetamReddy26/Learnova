@@ -9,8 +9,8 @@ export function Cta() {
         Start your first AI study session today
       </h2>
       <p className="max-w-md text-muted-foreground">
-        Free to create an account. Pick your curriculum and learning style,
-        and ask your first question in under a minute.
+        Free to create an account. Pick your curriculum and learning style, and ask your first
+        question in under a minute.
       </p>
       <Link href="/signup" className={buttonVariants({ size: "lg" })}>
         Start learning free

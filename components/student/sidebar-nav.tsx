@@ -14,8 +14,7 @@ export function SidebarNav({ items }: SidebarNavProps) {
   return (
     <>
       {items.map((item) => {
-        const isActive =
-          pathname === item.href || pathname.startsWith(`${item.href}/`)
+        const isActive = pathname === item.href || pathname.startsWith(`${item.href}/`)
         return (
           <Link
             key={item.href}

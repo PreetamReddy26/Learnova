@@ -21,9 +21,7 @@ export default async function AdminFeedbackPage() {
     <div className="flex flex-1 flex-col gap-8 px-6 py-10 sm:px-10">
       <div>
         <span className="text-sm font-medium text-brand">Admin</span>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          Feedback
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Feedback</h1>
         <p className="mt-1 text-muted-foreground">
           What students, parents, and teachers are saying about Learnova.
         </p>
@@ -32,10 +30,7 @@ export default async function AdminFeedbackPage() {
       {feedback && feedback.length > 0 ? (
         <div className="flex flex-col gap-4">
           {feedback.map((entry) => (
-            <div
-              key={entry.id}
-              className="flex flex-col gap-2 rounded-lg border border-border p-4"
-            >
+            <div key={entry.id} className="flex flex-col gap-2 rounded-lg border border-border p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <span className="text-sm font-medium text-foreground">
@@ -56,9 +51,7 @@ export default async function AdminFeedbackPage() {
                       key={value}
                       className={cn(
                         "size-3.5",
-                        value <= entry.rating!
-                          ? "fill-xp text-xp"
-                          : "text-muted-foreground"
+                        value <= entry.rating! ? "fill-xp text-xp" : "text-muted-foreground"
                       )}
                     />
                   ))}
@@ -66,9 +59,7 @@ export default async function AdminFeedbackPage() {
               )}
               <p className="text-sm text-foreground">{entry.message}</p>
               {entry.page_path && (
-                <span className="text-xs text-muted-foreground">
-                  Sent from {entry.page_path}
-                </span>
+                <span className="text-xs text-muted-foreground">Sent from {entry.page_path}</span>
               )}
             </div>
           ))}

@@ -16,10 +16,7 @@ export function TrustStrip({ className }: { className?: string }) {
       )}
     >
       {POINTS.map(({ icon: Icon, label }) => (
-        <div
-          key={label}
-          className="flex items-center gap-2 text-sm text-muted-foreground"
-        >
+        <div key={label} className="flex items-center gap-2 text-sm text-muted-foreground">
           <Icon className="size-4 text-brand" />
           {label}
         </div>

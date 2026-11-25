@@ -43,9 +43,7 @@ export function Benefits() {
               <div className="flex size-10 items-center justify-center rounded-lg bg-accent text-accent-foreground">
                 <Icon className="size-5" />
               </div>
-              <h3 className="font-heading text-base font-medium text-foreground">
-                {title}
-              </h3>
+              <h3 className="font-heading text-base font-medium text-foreground">{title}</h3>
               <ul className="flex flex-col gap-2">
                 {points.map((point) => (
                   <li key={point} className="flex items-start gap-2 text-sm text-muted-foreground">

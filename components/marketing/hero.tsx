@@ -20,10 +20,9 @@ export function Hero() {
       </FadeIn>
       <FadeIn delay={0.2}>
         <p className="max-w-2xl text-lg text-muted-foreground text-balance">
-          Learnova gives every CBSE, ICSE, ISC, Cambridge, or Telangana State
-          Board student a personalized tutor, study planner, and practice
-          engine — tuned to their curriculum, grade and the way they learn
-          best, not a generic chatbot response.
+          Learnova gives every CBSE, ICSE, ISC, Cambridge, or Telangana State Board student a
+          personalized tutor, study planner, and practice engine — tuned to their curriculum, grade
+          and the way they learn best, not a generic chatbot response.
         </p>
       </FadeIn>
       <FadeIn delay={0.3}>
@@ -32,10 +31,7 @@ export function Hero() {
             Start learning free
             <ArrowRight />
           </Link>
-          <Link
-            href="#features"
-            className={buttonVariants({ size: "lg", variant: "outline" })}
-          >
+          <Link href="#features" className={buttonVariants({ size: "lg", variant: "outline" })}>
             See how it works
           </Link>
         </div>

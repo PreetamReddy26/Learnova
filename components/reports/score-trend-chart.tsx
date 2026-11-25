@@ -18,11 +18,7 @@ export function ScoreTrendChart({ data }: ScoreTrendChartProps) {
   return (
     <ResponsiveContainer width="100%" height={240}>
       <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
-        <CartesianGrid
-          vertical={false}
-          stroke="var(--color-border)"
-          strokeDasharray="0"
-        />
+        <CartesianGrid vertical={false} stroke="var(--color-border)" strokeDasharray="0" />
         <XAxis
           dataKey="label"
           tickLine={false}
@@ -51,7 +47,12 @@ export function ScoreTrendChart({ data }: ScoreTrendChartProps) {
           dataKey="scorePercent"
           stroke="var(--color-brand)"
           strokeWidth={2}
-          dot={{ r: 4, fill: "var(--color-brand)", stroke: "var(--color-background)", strokeWidth: 2 }}
+          dot={{
+            r: 4,
+            fill: "var(--color-brand)",
+            stroke: "var(--color-background)",
+            strokeWidth: 2,
+          }}
         />
       </LineChart>
     </ResponsiveContainer>

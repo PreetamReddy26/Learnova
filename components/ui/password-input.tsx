@@ -6,19 +6,12 @@ import { Eye, EyeOff } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 
-function PasswordInput({
-  className,
-  ...props
-}: React.ComponentProps<"input">) {
+function PasswordInput({ className, ...props }: React.ComponentProps<"input">) {
   const [visible, setVisible] = useState(false)
 
   return (
     <div className="relative">
-      <Input
-        type={visible ? "text" : "password"}
-        className={cn("pr-9", className)}
-        {...props}
-      />
+      <Input type={visible ? "text" : "password"} className={cn("pr-9", className)} {...props} />
       <button
         type="button"
         onClick={() => setVisible((current) => !current)}

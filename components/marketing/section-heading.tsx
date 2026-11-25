@@ -30,11 +30,7 @@ export function SectionHeading({
       <h2 className="max-w-2xl text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
         {title}
       </h2>
-      {description && (
-        <p className="max-w-2xl text-base text-muted-foreground">
-          {description}
-        </p>
-      )}
+      {description && <p className="max-w-2xl text-base text-muted-foreground">{description}</p>}
     </div>
   )
 }
