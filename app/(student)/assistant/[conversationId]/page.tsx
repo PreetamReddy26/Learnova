@@ -13,24 +13,15 @@ export default async function ConversationPage({
     data: { user },
   } = await supabase.auth.getUser()
 
-  const [{ data: conversation }, { data: messages }, { data: profile }] =
-    await Promise.all([
-      supabase
-        .from("conversations")
-        .select("id")
-        .eq("id", conversationId)
-        .single(),
-      supabase
-        .from("messages")
-        .select("id, role, content")
-        .eq("conversation_id", conversationId)
-        .order("created_at"),
-      supabase
-        .from("profiles")
-        .select("curricula(name)")
-        .eq("id", user!.id)
-        .single(),
-    ])
+  const [{ data: conversation }, { data: messages }, { data: profile }] = await Promise.all([
+    supabase.from("conversations").select("id").eq("id", conversationId).single(),
+    supabase
+      .from("messages")
+      .select("id, role, content")
+      .eq("conversation_id", conversationId)
+      .order("created_at"),
+    supabase.from("profiles").select("curricula(name)").eq("id", user!.id).single(),
+  ])
 
   if (!conversation) {
     notFound()

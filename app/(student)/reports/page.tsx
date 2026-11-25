@@ -4,6 +4,7 @@ import { StatTile } from "@/components/reports/stat-tile"
 import { ScoreTrendChart } from "@/components/reports/score-trend-chart"
 import { SubjectBreakdownChart } from "@/components/reports/subject-breakdown-chart"
 import { EmptyState } from "@/components/empty-state"
+import { scorePercent } from "@/lib/scoring"
 
 export default async function ReportsPage() {
   const supabase = await createClient()
@@ -21,9 +22,7 @@ export default async function ReportsPage() {
     return (
       <div className="flex flex-1 flex-col gap-2 px-6 py-10 sm:px-10">
         <span className="text-sm font-medium text-brand">Student</span>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          Reports
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Reports</h1>
         <EmptyState
           className="mt-4"
           message="Take your first quiz to start building your performance report."
@@ -37,7 +36,7 @@ export default async function ReportsPage() {
     )
   }
 
-  const scorePercents = attempts.map((a) => Math.round((a.score / a.total) * 100))
+  const scorePercents = attempts.map((a) => scorePercent(a.score, a.total))
   const averageScore = Math.round(
     scorePercents.reduce((sum, value) => sum + value, 0) / scorePercents.length
   )
@@ -45,7 +44,7 @@ export default async function ReportsPage() {
   const bySubject = new Map<string, { total: number; count: number }>()
   for (const attempt of attempts) {
     const subjectName = attempt.quizzes?.subjects?.name ?? "General"
-    const percent = Math.round((attempt.score / attempt.total) * 100)
+    const percent = scorePercent(attempt.score, attempt.total)
     const existing = bySubject.get(subjectName) ?? { total: 0, count: 0 }
     bySubject.set(subjectName, {
       total: existing.total + percent,
@@ -64,16 +63,14 @@ export default async function ReportsPage() {
 
   const trendData = attempts.map((attempt, index) => ({
     label: `#${index + 1}`,
-    scorePercent: Math.round((attempt.score / attempt.total) * 100),
+    scorePercent: scorePercent(attempt.score, attempt.total),
   }))
 
   return (
     <div className="flex flex-1 flex-col gap-8 px-6 py-10 sm:px-10">
       <div>
         <span className="text-sm font-medium text-brand">Student</span>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          Reports
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Reports</h1>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-3">
@@ -83,16 +80,12 @@ export default async function ReportsPage() {
       </div>
 
       <div className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium text-muted-foreground">
-          Score trend
-        </h2>
+        <h2 className="text-sm font-medium text-muted-foreground">Score trend</h2>
         <ScoreTrendChart data={trendData} />
       </div>
 
       <div className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium text-muted-foreground">
-          Performance by subject
-        </h2>
+        <h2 className="text-sm font-medium text-muted-foreground">Performance by subject</h2>
         <SubjectBreakdownChart data={subjectData} />
       </div>
     </div>

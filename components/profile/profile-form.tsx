@@ -15,9 +15,7 @@ import { updateProfile } from "@/app/(student)/profile/actions"
 import { LEARNING_STYLES } from "@/lib/validations/auth"
 
 const GRADES = Array.from({ length: 12 }, (_, i) => i + 1)
-const GRADE_ITEMS = Object.fromEntries(
-  GRADES.map((grade) => [String(grade), `Grade ${grade}`])
-)
+const GRADE_ITEMS = Object.fromEntries(GRADES.map((grade) => [String(grade), `Grade ${grade}`]))
 const LEARNING_STYLE_ITEMS = Object.fromEntries(
   LEARNING_STYLES.map((style) => [style.value, style.label])
 )
@@ -77,7 +75,7 @@ export function ProfileForm({
             items={curriculumItems}
             defaultValue={curriculumId ?? undefined}
           >
-            <SelectTrigger className="w-full">
+            <SelectTrigger aria-label="Curriculum" className="w-full">
               <SelectValue placeholder="Choose your curriculum" />
             </SelectTrigger>
             <SelectContent>
@@ -91,12 +89,8 @@ export function ProfileForm({
         </div>
         <div className="flex flex-col gap-1.5">
           <Label>Grade</Label>
-          <Select
-            name="grade"
-            items={GRADE_ITEMS}
-            defaultValue={grade ? String(grade) : undefined}
-          >
-            <SelectTrigger className="w-full">
+          <Select name="grade" items={GRADE_ITEMS} defaultValue={grade ? String(grade) : undefined}>
+            <SelectTrigger aria-label="Grade" className="w-full">
               <SelectValue placeholder="Choose your grade" />
             </SelectTrigger>
             <SelectContent>
@@ -115,7 +109,7 @@ export function ProfileForm({
             items={LEARNING_STYLE_ITEMS}
             defaultValue={learningStyle ?? undefined}
           >
-            <SelectTrigger className="w-full sm:w-64">
+            <SelectTrigger aria-label="Preferred learning style" className="w-full sm:w-64">
               <SelectValue placeholder="Choose how you learn best" />
             </SelectTrigger>
             <SelectContent>

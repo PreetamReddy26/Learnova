@@ -9,15 +9,20 @@ import {
   clampQuestionCount,
   DEFAULT_QUESTION_COUNT,
 } from "@/lib/quiz-content"
-import { XP_REWARDS } from "@/lib/gamification"
-import type { Enums } from "@/lib/supabase/types"
+import { consumeAiQuota } from "@/lib/ai/quota"
+import type { TablesInsert } from "@/lib/supabase/types"
 
 export async function createQuiz(formData: FormData) {
   const subjectId = formData.get("subjectId") as string
-  const quizType = formData.get("quizType") as Enums<"quiz_type">
+  const quizType = formData.get("quizType")
   const questionCount = clampQuestionCount(
     Number(formData.get("questionCount")) || DEFAULT_QUESTION_COUNT
   )
+
+  if (quizType !== "mcq" && quizType !== "written") {
+    redirect("/tests")
+  }
+
   const supabase = await createClient()
   const {
     data: { user },
@@ -27,18 +32,33 @@ export async function createQuiz(formData: FormData) {
     redirect("/login")
   }
 
+  // Quiz generation costs an AI call: stop one user from burning the quota.
+  if (!(await consumeAiQuota(supabase, "quiz"))) {
+    redirect("/tests?notice=quota")
+  }
+
   const [{ data: subject }, { data: profile }] = await Promise.all([
     supabase.from("subjects").select("name").eq("id", subjectId).single(),
-    supabase
-      .from("profiles")
-      .select("grade, curricula(name)")
-      .eq("id", user.id)
-      .single(),
+    supabase.from("profiles").select("grade, curricula(name)").eq("id", user.id).single(),
   ])
 
   const subjectName = subject?.name ?? "General"
   const curriculum = profile?.curricula?.name ?? "your curriculum"
   const grade = profile?.grade ?? null
+
+  // Generate BEFORE writing anything, so an AI failure leaves no empty quiz behind.
+  const mcq =
+    quizType === "mcq"
+      ? await generateMCQQuiz({ subjectName, curriculum, grade, questionCount })
+      : null
+  const written =
+    quizType === "written"
+      ? await generateWrittenQuiz({ subjectName, curriculum, grade, questionCount })
+      : null
+
+  if (!mcq && !written) {
+    redirect("/tests?notice=ai-error")
+  }
 
   const { data: quiz, error } = await supabase
     .from("quizzes")
@@ -47,9 +67,7 @@ export async function createQuiz(formData: FormData) {
       subject_id: subjectId,
       quiz_type: quizType,
       title:
-        quizType === "written"
-          ? `${subjectName} written practice`
-          : `${subjectName} practice quiz`,
+        quizType === "written" ? `${subjectName} written practice` : `${subjectName} practice quiz`,
     })
     .select("id")
     .single()
@@ -58,31 +76,8 @@ export async function createQuiz(formData: FormData) {
     throw new Error(error?.message ?? "Failed to create quiz.")
   }
 
-  if (quizType === "written") {
-    const questions = await generateWrittenQuiz({
-      subjectName,
-      curriculum,
-      grade,
-      questionCount,
-    })
-    const { error: questionsError } = await supabase.from("quiz_questions").insert(
-      questions.map((question, index) => ({
-        quiz_id: quiz.id,
-        position: index,
-        prompt: question.prompt,
-        model_answer: question.modelAnswer,
-      }))
-    )
-    if (questionsError) throw new Error(questionsError.message)
-  } else {
-    const questions = await generateMCQQuiz({
-      subjectName,
-      curriculum,
-      grade,
-      questionCount,
-    })
-    const { error: questionsError } = await supabase.from("quiz_questions").insert(
-      questions.map((question, index) => ({
+  const rows: TablesInsert<"quiz_questions">[] = mcq
+    ? mcq.map((question, index) => ({
         quiz_id: quiz.id,
         position: index,
         prompt: question.prompt,
@@ -90,17 +85,25 @@ export async function createQuiz(formData: FormData) {
         correct_index: question.correctIndex,
         explanation: question.explanation,
       }))
-    )
-    if (questionsError) throw new Error(questionsError.message)
+    : (written ?? []).map((question, index) => ({
+        quiz_id: quiz.id,
+        position: index,
+        prompt: question.prompt,
+        model_answer: question.modelAnswer,
+      }))
+
+  const { error: questionsError } = await supabase.from("quiz_questions").insert(rows)
+
+  if (questionsError) {
+    // Don't leave a quiz with no questions behind.
+    await supabase.from("quizzes").delete().eq("id", quiz.id)
+    throw new Error(questionsError.message)
   }
 
   redirect(`/tests/${quiz.id}`)
 }
 
-export async function submitMCQQuiz(
-  quizId: string,
-  answers: Record<string, number>
-) {
+export async function submitMCQQuiz(quizId: string, answers: Record<string, number>) {
   const supabase = await createClient()
   const {
     data: { user },
@@ -110,41 +113,21 @@ export async function submitMCQQuiz(
     redirect("/login")
   }
 
-  const { data: questions } = await supabase
-    .from("quiz_questions")
-    .select("id, correct_index")
-    .eq("quiz_id", quizId)
-
-  const total = questions?.length ?? 0
-  const score =
-    questions?.filter((question) => answers[question.id] === question.correct_index)
-      .length ?? 0
-
-  const { error } = await supabase.from("quiz_attempts").insert({
-    quiz_id: quizId,
-    student_id: user.id,
-    score,
-    total,
-    answers,
+  // The database marks the quiz and awards XP, so the score cannot be forged
+  // from the browser. See supabase/migrations/*_server_side_quiz_integrity.sql.
+  const { error } = await supabase.rpc("submit_mcq_attempt", {
+    p_quiz_id: quizId,
+    p_answers: answers,
   })
 
-  if (error) {
+  if (error && !error.message.includes("already been submitted")) {
     throw new Error(error.message)
   }
-
-  await supabase.from("xp_events").insert({
-    student_id: user.id,
-    amount: XP_REWARDS.quizCompleted,
-    reason: "Completed a practice quiz",
-  })
 
   redirect(`/tests/${quizId}/results`)
 }
 
-export async function submitWrittenQuiz(
-  quizId: string,
-  answers: Record<string, string>
-) {
+export async function submitWrittenQuiz(quizId: string, answers: Record<string, string>) {
   const supabase = await createClient()
   const {
     data: { user },
@@ -154,47 +137,54 @@ export async function submitWrittenQuiz(
     redirect("/login")
   }
 
-  const { data: questions } = await supabase
-    .from("quiz_questions")
-    .select("id, prompt, model_answer")
-    .eq("quiz_id", quizId)
-    .order("position")
-
-  const total = questions?.length ?? 0
-
-  const graded = await Promise.all(
-    (questions ?? []).map(async (question) => {
-      const result = await gradeWrittenAnswer({
-        question: question.prompt,
-        modelAnswer: question.model_answer ?? "",
-        studentAnswer: answers[question.id] ?? "",
-      })
-      return { questionId: question.id, ...result, text: answers[question.id] ?? "" }
-    })
-  )
-
-  const score = graded.reduce((sum, g) => sum + g.score, 0)
-  const gradedAnswers = Object.fromEntries(
-    graded.map((g) => [g.questionId, { text: g.text, score: g.score, feedback: g.feedback }])
-  )
-
-  const { error } = await supabase.from("quiz_attempts").insert({
-    quiz_id: quizId,
-    student_id: user.id,
-    score,
-    total,
-    answers: gradedAnswers,
-  })
-
-  if (error) {
-    throw new Error(error.message)
+  if (!(await consumeAiQuota(supabase, "grade"))) {
+    redirect(`/tests/${quizId}?notice=quota`)
   }
 
-  await supabase.from("xp_events").insert({
-    student_id: user.id,
-    amount: XP_REWARDS.quizCompleted,
-    reason: "Completed a practice quiz",
+  // Step 1: lock in the student's answers. Only then does the database release
+  // the model answers needed for grading.
+  const { data: rows, error: beginError } = await supabase.rpc("begin_written_attempt", {
+    p_quiz_id: quizId,
+    p_answers: answers,
   })
+
+  if (beginError) {
+    if (beginError.message.includes("already been submitted")) {
+      redirect(`/tests/${quizId}/results`)
+    }
+    throw new Error(beginError.message)
+  }
+
+  const attemptId = rows?.[0]?.out_attempt_id
+  if (!attemptId) {
+    throw new Error("Could not start grading.")
+  }
+
+  // Step 2: grade every answer in parallel. gradeWrittenAnswer never throws: it
+  // falls back to a "could not grade" verdict if the AI is unavailable.
+  const graded = await Promise.all(
+    (rows ?? []).map(async (row) => ({
+      questionId: row.out_question_id,
+      ...(await gradeWrittenAnswer({
+        question: row.out_prompt,
+        modelAnswer: row.out_model_answer ?? "",
+        studentAnswer: row.out_student_answer ?? "",
+      })),
+    }))
+  )
+
+  const grades = Object.fromEntries(
+    graded.map((g) => [g.questionId, { score: g.score, feedback: g.feedback }])
+  )
+
+  const { error: finalizeError } = await supabase.rpc("finalize_written_attempt", {
+    p_attempt_id: attemptId,
+    p_grades: grades,
+  })
+
+  if (finalizeError) {
+    throw new Error(finalizeError.message)
+  }
 
   redirect(`/tests/${quizId}/results`)
 }

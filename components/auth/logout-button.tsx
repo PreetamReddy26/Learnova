@@ -6,10 +6,7 @@ export function LogoutButton({ className }: { className?: string }) {
     <form action={logout}>
       <button
         type="submit"
-        className={cn(
-          "text-sm text-muted-foreground hover:text-foreground",
-          className
-        )}
+        className={cn("text-sm text-muted-foreground hover:text-foreground", className)}
       >
         Log out
       </button>

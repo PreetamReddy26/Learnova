@@ -2,7 +2,10 @@ import * as z from "zod"
 
 export const SignupSchema = z.object({
   fullName: z.string().trim().min(2, { error: "Enter your full name." }),
-  email: z.email({ error: "Enter a valid email address." }).trim(),
+  email: z
+    .string()
+    .trim()
+    .pipe(z.email({ error: "Enter a valid email address." })),
   password: z
     .string()
     .min(8, { error: "Password must be at least 8 characters." })
@@ -27,7 +30,10 @@ export type SignupState =
   | undefined
 
 export const LoginSchema = z.object({
-  email: z.email({ error: "Enter a valid email address." }).trim(),
+  email: z
+    .string()
+    .trim()
+    .pipe(z.email({ error: "Enter a valid email address." })),
   password: z.string().min(1, { error: "Enter your password." }),
 })
 
@@ -42,7 +48,10 @@ export type LoginState =
   | undefined
 
 export const ForgotPasswordSchema = z.object({
-  email: z.email({ error: "Enter a valid email address." }).trim(),
+  email: z
+    .string()
+    .trim()
+    .pipe(z.email({ error: "Enter a valid email address." })),
 })
 
 export type ForgotPasswordState =
@@ -87,15 +96,10 @@ export const StudentOnboardingSchema = z.object({
   schoolName: z.string().trim().min(1, { error: "Enter your school name." }),
   city: z.string().trim().min(1, { error: "Enter your city." }),
   curriculumId: z.uuid({ error: "Choose your curriculum." }),
-  grade: z.coerce
-    .number({ error: "Choose your grade." })
-    .int()
-    .min(1)
-    .max(12),
-  learningStyle: z.enum(
-    LEARNING_STYLES.map((style) => style.value) as [string, ...string[]],
-    { error: "Choose a learning style." }
-  ),
+  grade: z.coerce.number({ error: "Choose your grade." }).int().min(1).max(12),
+  learningStyle: z.enum(LEARNING_STYLES.map((style) => style.value) as [string, ...string[]], {
+    error: "Choose a learning style.",
+  }),
 })
 
 export const TeacherOnboardingSchema = z.object({
@@ -126,10 +130,7 @@ export const CONTACT_PREFERENCES = [
 export const ParentProfileSchema = z.object({
   profession: z.string().trim().min(1, { error: "Enter your profession." }),
   relationshipToStudent: z.enum(
-    PARENT_RELATIONSHIPS.map((option) => option.value) as [
-      string,
-      ...string[],
-    ],
+    PARENT_RELATIONSHIPS.map((option) => option.value) as [string, ...string[]],
     { error: "Choose your relationship to the student." }
   ),
   contactPreference: z.enum(

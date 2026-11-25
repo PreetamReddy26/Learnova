@@ -15,9 +15,7 @@ import {
 import { LEARNING_STYLES } from "@/lib/validations/auth"
 
 const GRADES = Array.from({ length: 12 }, (_, i) => i + 1)
-const GRADE_ITEMS = Object.fromEntries(
-  GRADES.map((grade) => [String(grade), `Grade ${grade}`])
-)
+const GRADE_ITEMS = Object.fromEntries(GRADES.map((grade) => [String(grade), `Grade ${grade}`]))
 const LEARNING_STYLE_ITEMS = Object.fromEntries(
   LEARNING_STYLES.map((style) => [style.value, style.label])
 )
@@ -42,9 +40,7 @@ export function OnboardingWizard({ role, curricula }: OnboardingWizardProps) {
           <Label htmlFor="schoolName">School name</Label>
           <Input id="schoolName" name="schoolName" required={step === 1} />
           {state?.errors?.schoolName && (
-            <p className="text-sm text-destructive">
-              {state.errors.schoolName[0]}
-            </p>
+            <p className="text-sm text-destructive">{state.errors.schoolName[0]}</p>
           )}
         </div>
         <div className="flex flex-col gap-1.5">
@@ -59,7 +55,7 @@ export function OnboardingWizard({ role, curricula }: OnboardingWizardProps) {
             <div className="flex flex-col gap-1.5">
               <Label>Curriculum</Label>
               <Select name="curriculumId" items={curriculumItems}>
-                <SelectTrigger className="w-full">
+                <SelectTrigger aria-label="Curriculum" className="w-full">
                   <SelectValue placeholder="Choose your curriculum" />
                 </SelectTrigger>
                 <SelectContent>
@@ -71,15 +67,13 @@ export function OnboardingWizard({ role, curricula }: OnboardingWizardProps) {
                 </SelectContent>
               </Select>
               {state?.errors?.curriculumId && (
-                <p className="text-sm text-destructive">
-                  {state.errors.curriculumId[0]}
-                </p>
+                <p className="text-sm text-destructive">{state.errors.curriculumId[0]}</p>
               )}
             </div>
             <div className="flex flex-col gap-1.5">
               <Label>Grade</Label>
               <Select name="grade" items={GRADE_ITEMS}>
-                <SelectTrigger className="w-full">
+                <SelectTrigger aria-label="Grade" className="w-full">
                   <SelectValue placeholder="Choose your grade" />
                 </SelectTrigger>
                 <SelectContent>
@@ -91,9 +85,7 @@ export function OnboardingWizard({ role, curricula }: OnboardingWizardProps) {
                 </SelectContent>
               </Select>
               {state?.errors?.grade && (
-                <p className="text-sm text-destructive">
-                  {state.errors.grade[0]}
-                </p>
+                <p className="text-sm text-destructive">{state.errors.grade[0]}</p>
               )}
             </div>
           </>
@@ -104,7 +96,7 @@ export function OnboardingWizard({ role, curricula }: OnboardingWizardProps) {
         <div className="flex flex-col gap-1.5" hidden={step !== 2}>
           <Label>Preferred learning style</Label>
           <Select name="learningStyle" items={LEARNING_STYLE_ITEMS}>
-            <SelectTrigger className="w-full">
+            <SelectTrigger aria-label="Preferred learning style" className="w-full">
               <SelectValue placeholder="Choose how you learn best" />
             </SelectTrigger>
             <SelectContent>
@@ -116,16 +108,12 @@ export function OnboardingWizard({ role, curricula }: OnboardingWizardProps) {
             </SelectContent>
           </Select>
           {state?.errors?.learningStyle && (
-            <p className="text-sm text-destructive">
-              {state.errors.learningStyle[0]}
-            </p>
+            <p className="text-sm text-destructive">{state.errors.learningStyle[0]}</p>
           )}
         </div>
       )}
 
-      {state?.message && (
-        <p className="text-sm text-destructive">{state.message}</p>
-      )}
+      {state?.message && <p className="text-sm text-destructive">{state.message}</p>}
 
       <div className="flex gap-2">
         {step > 1 && (

@@ -26,13 +26,10 @@ export default async function CareerCompassPage() {
     return (
       <div className="flex flex-1 flex-col gap-2 px-6 py-10 sm:px-10">
         <span className="text-sm font-medium text-brand">Student</span>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          Career Compass
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Career Compass</h1>
         <p className="mt-4 max-w-md text-muted-foreground">
-          Career Compass unlocks in Grade 11, once career and stream
-          decisions become more immediate. Update your grade in your Profile
-          if this doesn&apos;t look right.
+          Career Compass unlocks in Grade 11, once career and stream decisions become more
+          immediate. Update your grade in your Profile if this doesn&apos;t look right.
         </p>
       </div>
     )
@@ -42,13 +39,10 @@ export default async function CareerCompassPage() {
     <div className="flex flex-1 flex-col gap-8 px-6 py-10 sm:px-10">
       <div>
         <span className="text-sm font-medium text-brand">Grades 11-12</span>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          Career Compass
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Career Compass</h1>
         <p className="mt-2 max-w-2xl text-muted-foreground">
-          Explore career paths, what the day-to-day work looks like, and
-          where demand is heading. This is here to inform your thinking, not
-          to recommend specific colleges or courses.
+          Explore career paths, what the day-to-day work looks like, and where demand is heading.
+          This is here to inform your thinking, not to recommend specific colleges or courses.
         </p>
       </div>
 
@@ -75,21 +69,15 @@ export default async function CareerCompassPage() {
                         {path.dailyWork}
                       </div>
                       <div>
-                        <span className="font-medium text-foreground">
-                          Useful skills:{" "}
-                        </span>
+                        <span className="font-medium text-foreground">Useful skills: </span>
                         {path.requiredSkills.join(", ")}
                       </div>
                       <div>
-                        <span className="font-medium text-foreground">
-                          Growth outlook:{" "}
-                        </span>
+                        <span className="font-medium text-foreground">Growth outlook: </span>
                         {path.growthOutlook}
                       </div>
                       <div>
-                        <span className="font-medium text-foreground">
-                          Typical pathway:{" "}
-                        </span>
+                        <span className="font-medium text-foreground">Typical pathway: </span>
                         {path.typicalPathway}
                       </div>
                     </div>

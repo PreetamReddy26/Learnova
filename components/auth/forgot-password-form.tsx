@@ -12,11 +12,7 @@ export function ForgotPasswordForm() {
   const [email, setEmail] = useState("")
 
   if (state?.message) {
-    return (
-      <p className="text-center text-sm text-muted-foreground">
-        {state.message}
-      </p>
-    )
+    return <p className="text-center text-sm text-muted-foreground">{state.message}</p>
   }
 
   return (
@@ -40,7 +36,7 @@ export function ForgotPasswordForm() {
         {pending ? "Sending…" : "Send reset link"}
       </Button>
       <p className="text-center text-sm text-muted-foreground">
-        <Link href="/login" className="text-brand hover:underline">
+        <Link href="/login" className="text-brand underline underline-offset-4 hover:no-underline">
           Back to login
         </Link>
       </p>

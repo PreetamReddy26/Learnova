@@ -38,9 +38,7 @@ export default async function AssistantPage() {
                 href={`/assistant/${conversation.id}`}
                 className="flex items-center justify-between rounded-lg border border-border px-4 py-3 hover:bg-muted"
               >
-                <span className="text-sm font-medium text-foreground">
-                  {conversation.title}
-                </span>
+                <span className="text-sm font-medium text-foreground">{conversation.title}</span>
                 <span className="text-xs text-muted-foreground">
                   {new Date(conversation.updated_at).toLocaleDateString()}
                 </span>

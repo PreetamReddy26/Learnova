@@ -27,12 +27,20 @@ export async function linkChild(
     return { message: "Enter an invite code." }
   }
 
-  const { error } = await supabase.rpc("link_child_by_invite_code", {
+  const { data, error } = await supabase.rpc("link_child_by_invite_code", {
     code,
   })
 
   if (error) {
-    return { message: "That invite code doesn't match any student." }
+    return {
+      message: error.message.includes("Too many attempts")
+        ? "Too many attempts. Please wait a few minutes and try again."
+        : "Couldn't link that child. Please try again.",
+    }
+  }
+
+  if (!data?.[0]) {
+    return { message: "That invite code is invalid or has expired. Ask your child for a new one." }
   }
 
   revalidatePath("/parent")
@@ -61,8 +69,7 @@ export async function updateParentProfile(
     return { errors: validatedFields.error.flatten().fieldErrors as Record<string, string[]> }
   }
 
-  const { profession, relationshipToStudent, contactPreference } =
-    validatedFields.data
+  const { profession, relationshipToStudent, contactPreference } = validatedFields.data
 
   const { error } = await supabase
     .from("profiles")

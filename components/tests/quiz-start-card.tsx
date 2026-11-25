@@ -39,7 +39,11 @@ export function QuizStartCard({
             onValueChange={(value) => setQuestionCount(value as string)}
             items={QUESTION_COUNT_ITEMS}
           >
-            <SelectTrigger size="sm" className="w-full">
+            <SelectTrigger
+              size="sm"
+              className="w-full"
+              aria-label={`Number of questions for ${subjectName}`}
+            >
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

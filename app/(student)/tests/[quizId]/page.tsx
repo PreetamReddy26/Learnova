@@ -3,11 +3,7 @@ import { createClient } from "@/lib/supabase/server"
 import { QuizForm } from "@/components/tests/quiz-form"
 import { WrittenQuizForm } from "@/components/tests/written-quiz-form"
 
-export default async function QuizPage({
-  params,
-}: {
-  params: Promise<{ quizId: string }>
-}) {
+export default async function QuizPage({ params }: { params: Promise<{ quizId: string }> }) {
   const { quizId } = await params
   const supabase = await createClient()
 
@@ -28,9 +24,7 @@ export default async function QuizPage({
     <div className="flex flex-1 flex-col gap-8 px-6 py-10 sm:px-10">
       <div>
         <span className="text-sm font-medium text-brand">Student</span>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          {quiz.title}
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">{quiz.title}</h1>
       </div>
       {quiz.quiz_type === "written" ? (
         <WrittenQuizForm

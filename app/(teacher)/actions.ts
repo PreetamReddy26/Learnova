@@ -1,11 +1,17 @@
 "use server"
 
+import { randomInt } from "node:crypto"
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 
+// 8 characters from a 31-symbol alphabet (no 0/O/1/I/L lookalikes) is ~8.5e11
+// codes, drawn from a CSPRNG. Math.random() is predictable and must not be used
+// for anything that grants access.
+const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+
 function generateClassCode() {
-  return Math.random().toString(36).slice(2, 8).toUpperCase()
+  return Array.from({ length: 8 }, () => CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join("")
 }
 
 export async function createClass(formData: FormData) {

@@ -26,10 +26,7 @@ async function getSiteOrigin() {
   return `${protocol}://${host}`
 }
 
-export async function signup(
-  _prevState: SignupState,
-  formData: FormData
-): Promise<SignupState> {
+export async function signup(_prevState: SignupState, formData: FormData): Promise<SignupState> {
   const validatedFields = SignupSchema.safeParse({
     fullName: formData.get("fullName"),
     email: formData.get("email"),
@@ -59,8 +56,7 @@ export async function signup(
 
   if (!data.session) {
     return {
-      message:
-        "Check your email to confirm your account before continuing.",
+      message: "Check your email to confirm your account before continuing.",
     }
   }
 
@@ -73,10 +69,7 @@ export async function signup(
   redirect("/onboarding")
 }
 
-export async function login(
-  _prevState: LoginState,
-  formData: FormData
-): Promise<LoginState> {
+export async function login(_prevState: LoginState, formData: FormData): Promise<LoginState> {
   const validatedFields = LoginSchema.safeParse({
     email: formData.get("email"),
     password: formData.get("password"),
@@ -87,9 +80,7 @@ export async function login(
   }
 
   const supabase = await createClient()
-  const { data: signInData, error } = await supabase.auth.signInWithPassword(
-    validatedFields.data
-  )
+  const { data: signInData, error } = await supabase.auth.signInWithPassword(validatedFields.data)
 
   if (error) {
     return { message: "Invalid email or password." }
@@ -136,8 +127,7 @@ export async function requestPasswordReset(
   // Always report success regardless of whether the email is registered —
   // revealing that would let an attacker enumerate real accounts.
   return {
-    message:
-      "If an account exists for that email, a password reset link is on its way.",
+    message: "If an account exists for that email, a password reset link is on its way.",
   }
 }
 
@@ -220,8 +210,7 @@ export async function completeOnboarding(
       return { errors: flattenZodError(validatedFields.error) }
     }
 
-    const { schoolName, city, curriculumId, grade, learningStyle } =
-      validatedFields.data
+    const { schoolName, city, curriculumId, grade, learningStyle } = validatedFields.data
 
     const { error } = await supabase
       .from("profiles")

@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
-import { XP_REWARDS } from "@/lib/gamification"
+import { scoreRatio } from "@/lib/scoring"
 
 async function requireUser() {
   const supabase = await createClient()
@@ -42,27 +42,17 @@ export async function createPlanItem(formData: FormData) {
 }
 
 export async function togglePlanItem(id: string, completed: boolean) {
-  const { supabase, user } = await requireUser()
+  const { supabase } = await requireUser()
 
-  const { error } = await supabase
-    .from("study_plan_items")
-    .update({
-      completed,
-      completed_at: completed ? new Date().toISOString() : null,
-    })
-    .eq("id", id)
-    .eq("student_id", user.id)
+  // XP is awarded once per task inside the database, so toggling a task
+  // complete and incomplete cannot farm points.
+  const { error } = await supabase.rpc("complete_plan_item", {
+    p_id: id,
+    p_completed: completed,
+  })
 
   if (error) {
     throw new Error(error.message)
-  }
-
-  if (completed) {
-    await supabase.from("xp_events").insert({
-      student_id: user.id,
-      amount: XP_REWARDS.planItemCompleted,
-      reason: "Completed a study task",
-    })
   }
 
   revalidatePath("/planner")
@@ -81,7 +71,7 @@ export async function generateSmartPlan() {
   for (const attempt of attempts ?? []) {
     const subject = attempt.quizzes?.subjects
     if (!subject) continue
-    const percent = (attempt.score / attempt.total) * 100
+    const percent = scoreRatio(attempt.score, attempt.total) * 100
     const existing = bySubject.get(subject.id) ?? {
       id: subject.id,
       name: subject.name,
@@ -117,14 +107,9 @@ export async function generateSmartPlan() {
       .select("id, name")
       .eq("curriculum_id", profile?.curriculum_id ?? "")
     if (profile?.grade) {
-      fallbackQuery = fallbackQuery
-        .lte("grade_min", profile.grade)
-        .gte("grade_max", profile.grade)
+      fallbackQuery = fallbackQuery.lte("grade_min", profile.grade).gte("grade_max", profile.grade)
     }
-    const { data: fallbackSubject } = await fallbackQuery
-      .order("name")
-      .limit(1)
-      .maybeSingle()
+    const { data: fallbackSubject } = await fallbackQuery.order("name").limit(1).maybeSingle()
 
     weakestSubject = fallbackSubject
   }

@@ -43,3 +43,22 @@ export async function updateProfile(formData: FormData) {
   revalidatePath("/profile")
   revalidatePath("/dashboard")
 }
+
+export async function regenerateInviteCode() {
+  const supabase = await createClient()
+  const {
+    data: { user },
+  } = await supabase.auth.getUser()
+
+  if (!user) {
+    redirect("/login")
+  }
+
+  const { error } = await supabase.rpc("regenerate_invite_code")
+
+  if (error) {
+    throw new Error(error.message)
+  }
+
+  revalidatePath("/profile")
+}

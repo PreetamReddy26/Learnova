@@ -61,6 +61,17 @@ export function Chat({
         signal: controller.signal,
       })
 
+      if (!response.ok) {
+        // 400/401/404/429 carry a JSON { error } body: show it as a message
+        // instead of streaming raw JSON into the chat.
+        const info = await response.json().catch(() => null)
+        const friendly = info?.error ?? "Something went wrong. Please try again in a moment."
+        setMessages((prev) =>
+          prev.map((m) => (m.id === assistantId ? { ...m, content: friendly } : m))
+        )
+        return
+      }
+
       if (!response.body) return
       const reader = response.body.getReader()
       const decoder = new TextDecoder()
@@ -70,9 +81,7 @@ export function Chat({
         if (done) break
         const chunk = decoder.decode(value, { stream: true })
         setMessages((prev) =>
-          prev.map((m) =>
-            m.id === assistantId ? { ...m, content: m.content + chunk } : m
-          )
+          prev.map((m) => (m.id === assistantId ? { ...m, content: m.content + chunk } : m))
         )
       }
     } catch {
@@ -106,6 +115,8 @@ export function Chat({
         {messages.map((message) => (
           <motion.div
             key={message.id}
+            data-testid="chat-message"
+            data-role={message.role}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
@@ -151,6 +162,8 @@ export function Chat({
         className="flex items-end gap-2 border-t border-border px-6 py-4 sm:px-10"
       >
         <Textarea
+          aria-label="Your question"
+          maxLength={2000}
           value={input}
           onChange={(event) => setInput(event.target.value)}
           onKeyDown={(event) => {
@@ -162,7 +175,12 @@ export function Chat({
           placeholder="Ask a question about your syllabus..."
           className="min-h-11 flex-1 resize-none"
         />
-        <Button type="submit" size="icon" disabled={isStreaming || !input.trim()}>
+        <Button
+          type="submit"
+          size="icon"
+          aria-label="Send message"
+          disabled={isStreaming || !input.trim()}
+        >
           <ArrowUp />
         </Button>
       </form>

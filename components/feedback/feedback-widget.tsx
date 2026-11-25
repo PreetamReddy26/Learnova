@@ -19,7 +19,7 @@ export function FeedbackWidget() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed right-4 bottom-4 z-50 flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-lg hover:opacity-90"
+        className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground shadow-lg hover:opacity-90"
       >
         <MessageSquarePlus className="size-4" />
         Feedback
@@ -28,31 +28,18 @@ export function FeedbackWidget() {
   }
 
   return (
-    <div className="fixed right-4 bottom-4 z-50 w-80 rounded-xl border border-border bg-card p-4 shadow-xl">
+    <div className="fixed bottom-4 left-4 z-50 w-80 rounded-xl border border-border bg-card p-4 shadow-xl">
       <div className="flex items-center justify-between">
-        <span className="text-sm font-medium text-foreground">
-          Share your feedback
-        </span>
-        <button
-          type="button"
-          onClick={() => setOpen(false)}
-          aria-label="Close feedback form"
-        >
+        <span className="text-sm font-medium text-foreground">Share your feedback</span>
+        <button type="button" onClick={() => setOpen(false)} aria-label="Close feedback form">
           <X className="size-4 text-muted-foreground hover:text-foreground" />
         </button>
       </div>
 
       {state?.success ? (
         <div className="mt-3 flex flex-col items-center gap-3 py-4 text-center">
-          <p className="text-sm text-foreground">
-            Thanks — this really helps us improve Learnova.
-          </p>
-          <Button
-            type="button"
-            size="sm"
-            variant="outline"
-            onClick={() => setOpen(false)}
-          >
+          <p className="text-sm text-foreground">Thanks — this really helps us improve Learnova.</p>
+          <Button type="button" size="sm" variant="outline" onClick={() => setOpen(false)}>
             Close
           </Button>
         </div>
@@ -83,9 +70,7 @@ export function FeedbackWidget() {
             className="min-h-20"
             required
           />
-          {state?.message && (
-            <p className="text-sm text-destructive">{state.message}</p>
-          )}
+          {state?.message && <p className="text-sm text-destructive">{state.message}</p>}
           <Button type="submit" size="sm" disabled={pending}>
             {pending ? "Sending…" : "Send feedback"}
           </Button>

@@ -14,6 +14,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { EmptyState } from "@/components/empty-state"
 import { AchievementBadges } from "@/components/gamification/achievement-badges"
 import { computeAchievements, computeStreak } from "@/lib/gamification"
+import { scoreRatio } from "@/lib/scoring"
 
 const QUICK_LINKS = [
   { href: "/assistant", label: "AI Assistant", icon: MessageCircle },
@@ -29,30 +30,26 @@ export default async function DashboardPage() {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const [{ data: profile }, { data: attempts }, { data: xpEvents }] =
-    await Promise.all([
-      supabase
-        .from("profiles")
-        .select("full_name, grade, curricula(name)")
-        .eq("id", user!.id)
-        .single(),
-      supabase
-        .from("quiz_attempts")
-        .select("score, total, completed_at, quizzes(title)")
-        .eq("student_id", user!.id)
-        .order("completed_at", { ascending: false }),
-      supabase
-        .from("xp_events")
-        .select("amount, created_at")
-        .eq("student_id", user!.id),
-    ])
+  const [{ data: profile }, { data: attempts }, { data: xpEvents }] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("full_name, grade, curricula(name)")
+      .eq("id", user!.id)
+      .single(),
+    supabase
+      .from("quiz_attempts")
+      .select("score, total, completed_at, quizzes(title)")
+      .eq("student_id", user!.id)
+      .order("completed_at", { ascending: false }),
+    supabase.from("xp_events").select("amount, created_at").eq("student_id", user!.id),
+  ])
 
   const quickLinks =
     profile && profile.grade && profile.grade >= 11
       ? [...QUICK_LINKS, { href: "/career-compass", label: "Career Compass", icon: Compass }]
       : QUICK_LINKS
 
-  const scorePercents = (attempts ?? []).map((a) => (a.score / a.total) * 100)
+  const scorePercents = (attempts ?? []).map((a) => scoreRatio(a.score, a.total) * 100)
   const averageScore =
     scorePercents.length > 0
       ? Math.round(scorePercents.reduce((sum, v) => sum + v, 0) / scorePercents.length)
@@ -89,9 +86,7 @@ export default async function DashboardPage() {
             <Card className="transition-colors hover:bg-muted">
               <CardContent className="flex flex-col items-center gap-2 text-center">
                 <Icon className="size-5 text-brand" />
-                <span className="text-sm font-medium text-foreground">
-                  {label}
-                </span>
+                <span className="text-sm font-medium text-foreground">{label}</span>
               </CardContent>
             </Card>
           </Link>
@@ -104,17 +99,13 @@ export default async function DashboardPage() {
       </div>
 
       <div className="flex flex-col gap-4">
-        <h2 className="text-sm font-medium text-muted-foreground">
-          Achievements
-        </h2>
+        <h2 className="text-sm font-medium text-muted-foreground">Achievements</h2>
         <AchievementBadges achievements={achievements} />
       </div>
 
       <div className="flex flex-col gap-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-medium text-muted-foreground">
-            Performance snapshot
-          </h2>
+          <h2 className="text-sm font-medium text-muted-foreground">Performance snapshot</h2>
           <Link href="/reports" className="text-sm text-brand hover:underline">
             View full report
           </Link>
@@ -138,9 +129,7 @@ export default async function DashboardPage() {
 
       {recentAttempts.length > 0 && (
         <div className="flex flex-col gap-4">
-          <h2 className="text-sm font-medium text-muted-foreground">
-            Recent quizzes
-          </h2>
+          <h2 className="text-sm font-medium text-muted-foreground">Recent quizzes</h2>
           <ul className="flex flex-col gap-2">
             {recentAttempts.map((attempt, index) => (
               <li
@@ -164,12 +153,10 @@ export default async function DashboardPage() {
         <CardContent className="flex items-center gap-3">
           <Flame className="size-5 text-streak" />
           <div>
-            <p className="text-sm font-medium text-foreground">
-              Keep your streak alive
-            </p>
+            <p className="text-sm font-medium text-foreground">Keep your streak alive</p>
             <p className="text-sm text-muted-foreground">
-              Ask the assistant a question, complete a study task, or take a
-              quiz today to keep your streak going.
+              Ask the assistant a question, complete a study task, or take a quiz today to keep your
+              streak going.
             </p>
           </div>
         </CardContent>

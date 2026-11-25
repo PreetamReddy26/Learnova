@@ -52,9 +52,7 @@ export function SignupForm() {
             </label>
           ))}
         </div>
-        {state?.errors?.role && (
-          <p className="text-sm text-destructive">{state.errors.role[0]}</p>
-        )}
+        {state?.errors?.role && <p className="text-sm text-destructive">{state.errors.role[0]}</p>}
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="fullName">Full name</Label>
@@ -102,25 +100,18 @@ export function SignupForm() {
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="password">Password</Label>
-        <PasswordInput
-          id="password"
-          name="password"
-          autoComplete="new-password"
-          required
-        />
+        <PasswordInput id="password" name="password" autoComplete="new-password" required />
         {state?.errors?.password && (
           <p className="text-sm text-destructive">{state.errors.password[0]}</p>
         )}
       </div>
-      {state?.message && (
-        <p className="text-sm text-destructive">{state.message}</p>
-      )}
+      {state?.message && <p className="text-sm text-destructive">{state.message}</p>}
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Creating account…" : "Create account"}
       </Button>
       <p className="text-center text-sm text-muted-foreground">
         Already have an account?{" "}
-        <Link href="/login" className="text-brand hover:underline">
+        <Link href="/login" className="text-brand underline underline-offset-4 hover:no-underline">
           Log in
         </Link>
       </p>

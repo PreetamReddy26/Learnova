@@ -10,9 +10,7 @@ import { Label } from "@/components/ui/label"
 
 export function UpdatePasswordForm() {
   const [state, action, pending] = useActionState(updatePassword, undefined)
-  const [sessionStatus, setSessionStatus] = useState<
-    "checking" | "valid" | "invalid"
-  >("checking")
+  const [sessionStatus, setSessionStatus] = useState<"checking" | "valid" | "invalid">("checking")
 
   useEffect(() => {
     const supabase = createClient()
@@ -24,35 +22,24 @@ export function UpdatePasswordForm() {
       setSessionStatus(session ? "valid" : "invalid")
     })
 
-    const { data: listener } = supabase.auth.onAuthStateChange(
-      (event, session) => {
-        if (event === "PASSWORD_RECOVERY" || session) {
-          setSessionStatus("valid")
-        }
+    const { data: listener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY" || session) {
+        setSessionStatus("valid")
       }
-    )
+    })
 
     return () => listener.subscription.unsubscribe()
   }, [])
 
   if (sessionStatus === "checking") {
-    return (
-      <p className="text-center text-sm text-muted-foreground">
-        Checking your reset link…
-      </p>
-    )
+    return <p className="text-center text-sm text-muted-foreground">Checking your reset link…</p>
   }
 
   if (sessionStatus === "invalid") {
     return (
       <div className="flex flex-col items-center gap-3 text-center">
-        <p className="text-sm text-destructive">
-          This link is invalid or has expired.
-        </p>
-        <Link
-          href="/forgot-password"
-          className="text-sm text-brand hover:underline"
-        >
+        <p className="text-sm text-destructive">This link is invalid or has expired.</p>
+        <Link href="/forgot-password" className="text-sm text-brand hover:underline">
           Request a new link
         </Link>
       </div>
@@ -63,12 +50,7 @@ export function UpdatePasswordForm() {
     <form action={action} className="flex flex-col gap-4">
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="password">New password</Label>
-        <PasswordInput
-          id="password"
-          name="password"
-          autoComplete="new-password"
-          required
-        />
+        <PasswordInput id="password" name="password" autoComplete="new-password" required />
         {state?.errors?.password && (
           <p className="text-sm text-destructive">{state.errors.password[0]}</p>
         )}
@@ -82,14 +64,10 @@ export function UpdatePasswordForm() {
           required
         />
         {state?.errors?.confirmPassword && (
-          <p className="text-sm text-destructive">
-            {state.errors.confirmPassword[0]}
-          </p>
+          <p className="text-sm text-destructive">{state.errors.confirmPassword[0]}</p>
         )}
       </div>
-      {state?.message && (
-        <p className="text-sm text-destructive">{state.message}</p>
-      )}
+      {state?.message && <p className="text-sm text-destructive">{state.message}</p>}
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Updating…" : "Update password"}
       </Button>

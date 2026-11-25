@@ -40,7 +40,12 @@ export function CompleteProfileCard() {
         <form action={action} className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex flex-1 flex-col gap-1.5">
             <Label htmlFor="profession">Profession</Label>
-            <Input id="profession" name="profession" placeholder="e.g. Software Engineer" required />
+            <Input
+              id="profession"
+              name="profession"
+              placeholder="e.g. Software Engineer"
+              required
+            />
             {state?.errors?.profession && (
               <p className="text-sm text-destructive">{state.errors.profession[0]}</p>
             )}
@@ -48,7 +53,7 @@ export function CompleteProfileCard() {
           <div className="flex flex-col gap-1.5">
             <Label>Relationship</Label>
             <Select name="relationshipToStudent" items={RELATIONSHIP_ITEMS}>
-              <SelectTrigger className="w-full sm:w-36">
+              <SelectTrigger aria-label="Relationship to student" className="w-full sm:w-36">
                 <SelectValue placeholder="Choose" />
               </SelectTrigger>
               <SelectContent>
@@ -60,15 +65,13 @@ export function CompleteProfileCard() {
               </SelectContent>
             </Select>
             {state?.errors?.relationshipToStudent && (
-              <p className="text-sm text-destructive">
-                {state.errors.relationshipToStudent[0]}
-              </p>
+              <p className="text-sm text-destructive">{state.errors.relationshipToStudent[0]}</p>
             )}
           </div>
           <div className="flex flex-col gap-1.5">
             <Label>Preferred contact</Label>
             <Select name="contactPreference" items={CONTACT_ITEMS}>
-              <SelectTrigger className="w-full sm:w-36">
+              <SelectTrigger aria-label="Preferred contact method" className="w-full sm:w-36">
                 <SelectValue placeholder="Choose" />
               </SelectTrigger>
               <SelectContent>
@@ -80,27 +83,19 @@ export function CompleteProfileCard() {
               </SelectContent>
             </Select>
             {state?.errors?.contactPreference && (
-              <p className="text-sm text-destructive">
-                {state.errors.contactPreference[0]}
-              </p>
+              <p className="text-sm text-destructive">{state.errors.contactPreference[0]}</p>
             )}
           </div>
           <div className="flex gap-2">
             <Button type="submit" disabled={pending}>
               {pending ? "Saving…" : "Save"}
             </Button>
-            <Button
-              type="button"
-              variant="outline"
-              onClick={() => setDismissed(true)}
-            >
+            <Button type="button" variant="outline" onClick={() => setDismissed(true)}>
               Maybe later
             </Button>
           </div>
         </form>
-        {state?.message && (
-          <p className="text-sm text-destructive">{state.message}</p>
-        )}
+        {state?.message && <p className="text-sm text-destructive">{state.message}</p>}
       </CardContent>
     </Card>
   )

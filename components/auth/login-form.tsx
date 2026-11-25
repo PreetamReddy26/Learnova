@@ -33,32 +33,22 @@ export function LoginForm() {
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <Label htmlFor="password">Password</Label>
-          <Link
-            href="/forgot-password"
-            className="text-sm text-brand hover:underline"
-          >
+          <Link href="/forgot-password" className="text-sm text-brand hover:underline">
             Forgot password?
           </Link>
         </div>
-        <PasswordInput
-          id="password"
-          name="password"
-          autoComplete="current-password"
-          required
-        />
+        <PasswordInput id="password" name="password" autoComplete="current-password" required />
         {state?.errors?.password && (
           <p className="text-sm text-destructive">{state.errors.password[0]}</p>
         )}
       </div>
-      {state?.message && (
-        <p className="text-sm text-destructive">{state.message}</p>
-      )}
+      {state?.message && <p className="text-sm text-destructive">{state.message}</p>}
       <Button type="submit" disabled={pending} className="w-full">
         {pending ? "Logging in…" : "Log in"}
       </Button>
       <p className="text-center text-sm text-muted-foreground">
         Don&apos;t have an account?{" "}
-        <Link href="/signup" className="text-brand hover:underline">
+        <Link href="/signup" className="text-brand underline underline-offset-4 hover:no-underline">
           Sign up
         </Link>
       </p>

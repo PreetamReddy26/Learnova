@@ -6,11 +6,7 @@ import { FeedbackWidget } from "@/components/feedback/feedback-widget"
 import { createClient } from "@/lib/supabase/server"
 import { ROLE_HOME } from "@/lib/roles"
 
-export default async function TeacherLayout({
-  children,
-}: {
-  children: ReactNode
-}) {
+export default async function TeacherLayout({ children }: { children: ReactNode }) {
   const supabase = await createClient()
   const {
     data: { user },
@@ -27,10 +23,7 @@ export default async function TeacherLayout({
   return (
     <div className="flex flex-1 flex-col">
       <header className="flex items-center justify-between border-b border-border px-6 py-4 sm:px-10">
-        <Link
-          href="/teacher"
-          className="text-sm font-semibold text-role-teacher"
-        >
+        <Link href="/teacher" className="text-sm font-semibold text-role-teacher">
           Learnova · Teacher
         </Link>
         <LogoutButton />

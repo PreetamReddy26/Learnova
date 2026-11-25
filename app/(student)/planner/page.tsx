@@ -12,11 +12,7 @@ import {
 import { PlanItemRow } from "@/components/planner/plan-item-row"
 import { GoalRow } from "@/components/planner/goal-row"
 import { EmptyState } from "@/components/empty-state"
-import {
-  createGoal,
-  createPlanItem,
-  generateSmartPlan,
-} from "@/app/(student)/planner/actions"
+import { createGoal, createPlanItem, generateSmartPlan } from "@/app/(student)/planner/actions"
 
 const GOAL_TYPES = [
   { value: "weekly", label: "Weekly" },
@@ -24,9 +20,7 @@ const GOAL_TYPES = [
   { value: "subject", label: "Subject" },
   { value: "revision", label: "Revision" },
 ]
-const GOAL_TYPE_ITEMS = Object.fromEntries(
-  GOAL_TYPES.map((type) => [type.value, type.label])
-)
+const GOAL_TYPE_ITEMS = Object.fromEntries(GOAL_TYPES.map((type) => [type.value, type.label]))
 
 export default async function PlannerPage() {
   const supabase = await createClient()
@@ -34,24 +28,19 @@ export default async function PlannerPage() {
     data: { user },
   } = await supabase.auth.getUser()
 
-  const [{ data: profile }, { data: planItems }, { data: goals }] =
-    await Promise.all([
-      supabase
-        .from("profiles")
-        .select("curriculum_id, grade")
-        .eq("id", user!.id)
-        .single(),
-      supabase
-        .from("study_plan_items")
-        .select("id, title, scheduled_date, duration_minutes, completed")
-        .eq("student_id", user!.id)
-        .order("scheduled_date"),
-      supabase
-        .from("goals")
-        .select("id, title, current_count, target_count")
-        .eq("student_id", user!.id)
-        .order("created_at", { ascending: false }),
-    ])
+  const [{ data: profile }, { data: planItems }, { data: goals }] = await Promise.all([
+    supabase.from("profiles").select("curriculum_id, grade").eq("id", user!.id).single(),
+    supabase
+      .from("study_plan_items")
+      .select("id, title, scheduled_date, duration_minutes, completed")
+      .eq("student_id", user!.id)
+      .order("scheduled_date"),
+    supabase
+      .from("goals")
+      .select("id, title, current_count, target_count")
+      .eq("student_id", user!.id)
+      .order("created_at", { ascending: false }),
+  ])
 
   const { data: subjects } = await (async () => {
     if (!profile?.curriculum_id) return { data: [] }
@@ -79,9 +68,7 @@ export default async function PlannerPage() {
     <div className="flex flex-1 flex-col gap-10 px-6 py-10 sm:px-10">
       <div>
         <span className="text-sm font-medium text-brand">Student</span>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          Study Planner
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Study Planner</h1>
       </div>
 
       <div className="flex flex-col gap-4">
@@ -105,7 +92,7 @@ export default async function PlannerPage() {
           <div className="flex flex-col gap-1.5">
             <Label>Subject</Label>
             <Select name="subjectId" items={subjectItems}>
-              <SelectTrigger className="w-full sm:w-40">
+              <SelectTrigger aria-label="Subject" className="w-full sm:w-40">
                 <SelectValue placeholder="Optional" />
               </SelectTrigger>
               <SelectContent>
@@ -178,17 +165,12 @@ export default async function PlannerPage() {
         >
           <div className="flex flex-1 flex-col gap-1.5">
             <Label htmlFor="goalTitle">Goal</Label>
-            <Input
-              id="goalTitle"
-              name="title"
-              placeholder="Finish 5 practice quizzes"
-              required
-            />
+            <Input id="goalTitle" name="title" placeholder="Finish 5 practice quizzes" required />
           </div>
           <div className="flex flex-col gap-1.5">
             <Label>Type</Label>
             <Select name="type" items={GOAL_TYPE_ITEMS} defaultValue="weekly">
-              <SelectTrigger className="w-full sm:w-32">
+              <SelectTrigger aria-label="Goal type" className="w-full sm:w-32">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

@@ -4,6 +4,7 @@ import { StatTile } from "@/components/reports/stat-tile"
 import { ScoreTrendChart } from "@/components/reports/score-trend-chart"
 import { SubjectBreakdownChart } from "@/components/reports/subject-breakdown-chart"
 import { EmptyState } from "@/components/empty-state"
+import { scorePercent } from "@/lib/scoring"
 
 export default async function ChildReportPage({
   params,
@@ -13,23 +14,22 @@ export default async function ChildReportPage({
   const { childId } = await params
   const supabase = await createClient()
 
-  const [{ data: child }, { data: attempts }, { data: planItems }] =
-    await Promise.all([
-      supabase
-        .from("profiles")
-        .select("full_name, grade, curricula(name)")
-        .eq("id", childId)
-        .single(),
-      supabase
-        .from("quiz_attempts")
-        .select("score, total, completed_at, quizzes(subjects(name))")
-        .eq("student_id", childId)
-        .order("completed_at"),
-      supabase
-        .from("study_plan_items")
-        .select("duration_minutes, completed")
-        .eq("student_id", childId),
-    ])
+  const [{ data: child }, { data: attempts }, { data: planItems }] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("full_name, grade, curricula(name)")
+      .eq("id", childId)
+      .single(),
+    supabase
+      .from("quiz_attempts")
+      .select("score, total, completed_at, quizzes(subjects(name))")
+      .eq("student_id", childId)
+      .order("completed_at"),
+    supabase
+      .from("study_plan_items")
+      .select("duration_minutes, completed")
+      .eq("student_id", childId),
+  ])
 
   // RLS returns null here if this parent has no link to this student.
   if (!child) {
@@ -47,15 +47,13 @@ export default async function ChildReportPage({
   let trendData: { label: string; scorePercent: number }[] = []
 
   if (hasAttempts) {
-    const scorePercents = attempts.map((a) => Math.round((a.score / a.total) * 100))
-    averageScore = Math.round(
-      scorePercents.reduce((sum, v) => sum + v, 0) / scorePercents.length
-    )
+    const scorePercents = attempts.map((a) => scorePercent(a.score, a.total))
+    averageScore = Math.round(scorePercents.reduce((sum, v) => sum + v, 0) / scorePercents.length)
 
     const bySubject = new Map<string, { total: number; count: number }>()
     for (const attempt of attempts) {
       const subjectName = attempt.quizzes?.subjects?.name ?? "General"
-      const percent = Math.round((attempt.score / attempt.total) * 100)
+      const percent = scorePercent(attempt.score, attempt.total)
       const existing = bySubject.get(subjectName) ?? { total: 0, count: 0 }
       bySubject.set(subjectName, {
         total: existing.total + percent,
@@ -72,7 +70,7 @@ export default async function ChildReportPage({
 
     trendData = attempts.map((attempt, index) => ({
       label: `#${index + 1}`,
-      scorePercent: Math.round((attempt.score / attempt.total) * 100),
+      scorePercent: scorePercent(attempt.score, attempt.total),
     }))
   }
 
@@ -101,15 +99,11 @@ export default async function ChildReportPage({
             <StatTile label="Needs attention" value={weakestSubject} />
           </div>
           <div className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium text-muted-foreground">
-              Score trend
-            </h2>
+            <h2 className="text-sm font-medium text-muted-foreground">Score trend</h2>
             <ScoreTrendChart data={trendData} />
           </div>
           <div className="flex flex-col gap-3">
-            <h2 className="text-sm font-medium text-muted-foreground">
-              Performance by subject
-            </h2>
+            <h2 className="text-sm font-medium text-muted-foreground">Performance by subject</h2>
             <SubjectBreakdownChart data={subjectData} />
           </div>
         </>

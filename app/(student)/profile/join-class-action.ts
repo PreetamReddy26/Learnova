@@ -27,7 +27,17 @@ export async function joinClass(
 
   const { data, error } = await supabase.rpc("join_class_by_code", { code })
 
-  if (error || !data?.[0]) {
+  if (error) {
+    return {
+      message: error.message.includes("Too many attempts")
+        ? "Too many attempts. Please wait a few minutes and try again."
+        : "Couldn't join the class. Please try again.",
+    }
+  }
+
+  // An invalid code returns no rows (it must not raise, or the failed attempt
+  // would be rolled back and never counted by the rate limiter).
+  if (!data?.[0]) {
     return { message: "That class code doesn't match any class." }
   }
 

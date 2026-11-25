@@ -25,24 +25,18 @@ export default async function ParentDashboardPage() {
     <div className="flex flex-1 flex-col gap-8 px-6 py-10 sm:px-10">
       <div>
         <span className="text-sm font-medium text-role-parent">Parent</span>
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          Parent Dashboard
-        </h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">Parent Dashboard</h1>
       </div>
 
       {!profile?.profession && <CompleteProfileCard />}
 
       <div className="flex flex-col gap-3">
-        <h2 className="text-sm font-medium text-muted-foreground">
-          Link a child
-        </h2>
+        <h2 className="text-sm font-medium text-muted-foreground">Link a child</h2>
         <LinkChildForm />
       </div>
 
       <div className="flex flex-col gap-4">
-        <h2 className="text-sm font-medium text-muted-foreground">
-          Your children
-        </h2>
+        <h2 className="text-sm font-medium text-muted-foreground">Your children</h2>
         {links && links.length > 0 ? (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {links.map((link) => (
