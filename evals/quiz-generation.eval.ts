@@ -36,7 +36,8 @@ describe.skipIf(!hasKey)("MCQ generation", () => {
             "Solve the multiple-choice question. Reply with ONLY the number of the correct option.",
             `${q.prompt}\n${options}`
           )
-          if (Number(reply.match(/\d/)?.[0]) === q.correctIndex) agreed++
+          // Models often explain before answering despite the instruction, so read the LAST digit.
+          if (Number(reply.match(/(\d)\D*$/)?.[1]) === q.correctIndex) agreed++
         }
         // A wrong key silently teaches students the wrong thing, so demand near-total agreement.
         // (One miss tolerated: the solver itself can be wrong on an ambiguous item.)
