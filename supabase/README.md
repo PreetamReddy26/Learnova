@@ -29,7 +29,9 @@ from `supabase_migrations.schema_migrations`.
 
 - Every table has RLS enabled. The anonymous role can read only `curricula` and `subjects`.
 - Cross-user reads (parent to child, teacher to class students) are explicit
-  `select` policies. Writes across users never happen.
+  `select` policies. Known exception to the write rules: the `assignments` policy does
+  not check that the class belongs to the writer. This and other open gaps are in
+  [engineering-decisions 1.7](../docs/engineering-decisions.md#17-known-open-gaps).
 - Linking by invite or class code goes through `SECURITY DEFINER` functions so
   no table needs broad read access to find a code match.
 
